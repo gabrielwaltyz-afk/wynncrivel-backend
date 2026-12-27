@@ -1,0 +1,1 @@
+{"description":"Proxy mínimo para a API oficial do Wynncraft (uso pessoal do Wynncrível).","engines":{"node":">=20"},"name":"wynncrivel-backend","private":true,"scripts":{"start":"node server.mjs"},"type":"module","version":"1.0.0"}
