@@ -10,7 +10,7 @@ createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
   const ip = req.socket?.remoteAddress || "unknown";
   try {
-    const out = await handle({ method: req.method, pathname: url.pathname, headers: req.headers, ip });
+    const out = await handle({ method: req.method, pathname: url.pathname, headers: req.headers, ip, callback: url.searchParams.get("callback") || ((url.pathname.endsWith(".js") || req.headers["sec-fetch-dest"] === "script") ? "__wynncrivelJsonp" : null) });
     res.writeHead(out.status, out.headers);
     res.end(out.body);
   } catch {
